@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reda Store | Mobile, Tech &amp; Home</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="home-page">
+    <header>
+        <h1 data-lang-key="welcome_header">Welcome to Our Ecommerce Store</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html" data-lang-key="nav_home">Home</a></li>
+                <li><a href="#product-categories" data-lang-key="nav_products">Products</a></li> 
+                <li><a href="admin.html" data-lang-key="nav_admin">Admin</a></li>
+                <li><a href="login.html" data-lang-key="nav_login">Login</a></li>
+                <li><a href="about.html" data-lang-key="nav_about">About Us</a></li>
+                <li><a href="contact.html" data-lang-key="nav_contact">Contact</a></li>
+                <li>
+                    <div class="language-control">
+                        <select id="language-select" class="language-select">
+                            <option value="en">English</option>
+                            <option value="fr">Français</option>
+                            <option value="ar">العربية</option>
+                        </select>
+                    </div>
+                </li>
+                <li>
+                    <div class="theme-switcher">
+                        <input type="checkbox" id="theme-toggle">
+                        <label for="theme-toggle">
+                            <i class="fas fa-moon"></i><i class="fas fa-sun"></i><span class="ball"></span>
+                        </label>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="hero-text">
+                <p class="hero-eyebrow">THE REDA STORE COLLECTION</p>
+                <h2 data-lang-key="hero_title">Latest in Mobile &amp; Computer Tech</h2>
+                <p data-lang-key="hero_subtitle">Discover unbeatable deals on the newest smartphones, laptops, and accessories. Quality and value in every device.</p>
+                <a href="#product-categories" class="btn-hero" data-lang-key="shop_now">Shop Now</a>
+                <div class="hero-highlights">
+                    <span><i class="fas fa-check-circle" aria-hidden="true"></i> Carefully selected tech</span>
+                    <span><i class="fas fa-lock" aria-hidden="true"></i> Secure checkout</span>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-visual-glow"></div>
+                <img src="img/product/2.png" alt="Dell Latitude 5530 laptop">
+                <div class="hero-visual-caption">
+                    <span>Work. Create. Explore.</span>
+                    <strong>Find your next favorite</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="store-benefits" aria-label="Shopping benefits">
+            <h2 data-lang-key="gallery_title">Shop with confidence</h2>
+            <div class="benefits-grid">
+                <article class="benefit-card">
+                    <span class="benefit-icon"><i class="fas fa-truck" aria-hidden="true"></i></span>
+                    <div><h3>Delivery options</h3><p>Choose delivery that works for you.</p></div>
+                </article>
+                <article class="benefit-card">
+                    <span class="benefit-icon"><i class="fas fa-headset" aria-hidden="true"></i></span>
+                    <div><h3>Here to help</h3><p>Get help finding the right product.</p></div>
+                </article>
+                <article class="benefit-card">
+                    <span class="benefit-icon"><i class="fas fa-shield-alt" aria-hidden="true"></i></span>
+                    <div><h3>Confident checkout</h3><p>Review your order before you confirm.</p></div>
+                </article>
+            </div>
+            <div class="payment-icons" aria-label="Accepted payment methods">
+                <span><img src="img/visa1.png" alt="Visa"></span>
+                <span><img src="img/mastercard_PNG23.png" alt="Mastercard"></span>
+                <span><img src="img/5.PayPal.png" alt="PayPal"></span>
+            </div>
+        </section>
+
+        <section class="featured-product-spotlight">
+            <div class="spotlight-image">
+                <img src="img/product/1.png" alt="Redmi 13C smartphone">
+            </div>
+            <div class="spotlight-details">
+                <h3 class="spotlight-tag" data-lang-key="spotlight_tag">Product of the Day</h3>
+                <h2>Redmi 13C Dual SIM with 6GB RAM</h2>
+                <p>A practical everyday smartphone with 6GB RAM, available in our mobile collection.</p>
+                <a href="product.html?id=1" class="btn-hero" data-lang-key="view_details">View Details</a>
+            </div>
+        </section>
+
+        <section class="admin-section">
+            <h3 data-lang-key="filter_price_title">Filter Products by Price</h3>
+            <div class="form-group">
+                <label for="price-filter"><span data-lang-key="filter_price_label">Max Price:</span> <span id="price-value">$5000</span></label>
+                <input type="range" id="price-filter" min="0" max="5000" step="50" value="5000" style="width: 100%;">
+            </div>
+        </section>
+
+        <section id="product-categories">
+            <section id="mobiles-section" class="product-list">
+                <h2 data-lang-key="category_mobiles">Mobiles</h2>
+                <div class="product-scroll-container">
+                    <div id="mobiles-container" class="product-container-horizontal">
+                        <!-- Mobile products will be dynamically inserted here -->
+                    </div>
+                </div>
+            </section>
+    
+            <section id="electronics-section" class="product-list">
+                <h2 data-lang-key="category_electronics">Electronics</h2>
+                <div class="product-scroll-container">
+                    <div id="electronics-container" class="product-container-horizontal">
+                        <!-- Electronics products will be dynamically inserted here -->
+                    </div>
+                </div>
+            </section>
+    
+            <section id="appliances-section" class="product-list">
+                <h2 data-lang-key="category_appliances">Home Appliances</h2>
+                <div class="product-scroll-container">
+                    <div id="appliances-container" class="product-container-horizontal">
+                        <!-- Appliances products will be dynamically inserted here -->
+                    </div>
+                </div>
+            </section>
+        </section>
+
+    </main>
+
+    <div id="shopper-chatbot" class="shopper-chatbot">
+        <button id="chatbot-toggle" class="chatbot-toggle" aria-label="Open shopping assistant">
+            <i class="fas fa-comments"></i>
+            <span>Need help?</span>
+        </button>
+
+        <div id="chatbot-window" class="chatbot-window hidden">
+            <div class="chatbot-header">
+                <div class="chatbot-title">
+                    <i class="fas fa-robot"></i>
+                    <span>Shopper Assistant</span>
+                </div>
+                <button id="chatbot-close" class="chatbot-close" aria-label="Close assistant">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="chatbot-messages" id="chatbot-messages">
+                <div class="message bot">
+                    <p>Hi! I can help you find the best products for your budget and needs. Try asking about gaming laptops, phones, or home appliances.</p>
+                </div>
+            </div>
+
+            <footer class="store-footer">
+                <div class="store-footer-brand">
+                    <strong>Reda Store</strong>
+                    <p>Everyday technology, thoughtfully selected.</p>
+                </div>
+                <nav aria-label="Footer navigation">
+                    <a href="index.html#product-categories">Shop products</a>
+                    <a href="about.html">About us</a>
+                    <a href="contact.html">Contact</a>
+                </nav>
+            </footer>
+
+            <div class="chatbot-quick-actions">
+                <button type="button" class="quick-action" data-query="best gaming laptop">Gaming laptop</button>
+                <button type="button" class="quick-action" data-query="best phone under $300">Budget phone</button>
+                <button type="button" class="quick-action" data-query="best home appliance">Home appliance</button>
+            </div>
+
+            <form id="chatbot-form" class="chatbot-form">
+                <input id="chatbot-input" type="text" placeholder="Ask about a product..." aria-label="Chatbot message input">
+                <button type="submit"><i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="language.js"></script>
+    <script src="user-activity-tracker.js"></script>
+    <script src="user-auth.js"></script>
+    <script src="chatbot.js"></script>
+    <script src="inventory.js"></script>
+    <script src="app.js"></script>
+    <script src="visitor-counter.js"></script>
+    <script src="theme.js"></script>
+</body>
+</html>

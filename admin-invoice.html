@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- IMPORTANT: This script must run first to protect the page -->
+    <script src="auth.js"></script>
+    <title>Admin - Create Order</title>
+    <!-- Font Awesome for icons -->
+    <!-- intl-tel-input CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/css/intlTelInput.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Admin Dashboard</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#product-categories">Products</a></li> 
+                <li><a href="admin-invoice.html">Create Order</a></li> 
+                <li><a href="login.html">Login</a></li>
+                <li><a href="invoice.html">View Customer Cart</a></li>
+                <li><a href="orders.html">View Orders</a></li>
+                <li><a href="stats.html">Statistics</a></li>
+                <li><a href="admin.html">Admin Dashboard</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li>
+                    <div class="theme-switcher">
+                        <input type="checkbox" id="theme-toggle">
+                        <label for="theme-toggle">
+                            <i class="fas fa-moon"></i><i class="fas fa-sun"></i><span class="ball"></span>
+                        </label>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="invoice-section">
+            <h2>Create New Order / Invoice</h2>
+            <div class="buyer-details">
+                <h3>Buyer &amp; Delivery Information</h3>
+                <div class="form-group">
+                    <label for="buyer-name">Buyer's Name</label>
+                    <input type="text" id="buyer-name" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="buyer-phone">Phone Number</label>
+                    <input type="tel" id="buyer-phone" placeholder="Enter your phone number" required>
+                </div>
+                <div class="form-group" id="starting-location-group">
+                    <label for="starting-location">Starting Location (Warehouse)</label>
+                    <select id="starting-location" name="starting-location" required>
+                        <option value="">--Select a warehouse--</option>
+                        <option value="algiers-warehouse">Algiers Warehouse</option>
+                        <option value="oran-warehouse">Oran Warehouse</option>
+                    </select>
+                </div>
+                <div class="form-group" id="delivery-state-group">
+                    <label for="buyer-state">Delivery State (Wilaya)</label>
+                    <select id="buyer-state" name="buyer-state" required>
+                        <option value="">-- Select a State --</option>
+                        <option value="Adrar">1. Adrar</option>
+                        <option value="Chlef">2. Chlef</option>
+                        <option value="Laghouat">3. Laghouat</option>
+                        <option value="Oum El Bouaghi">4. Oum El Bouaghi</option>
+                        <option value="Batna">5. Batna</option>
+                        <option value="Béjaïa">6. Béjaïa</option>
+                        <option value="Biskra">7. Biskra</option>
+                        <option value="Béchar">8. Béchar</option>
+                        <option value="Blida">9. Blida</option>
+                        <option value="Bouira">10. Bouira</option>
+                        <option value="Tamanrasset">11. Tamanrasset</option>
+                        <option value="Tébessa">12. Tébessa</option>
+                        <option value="Tlemcen">13. Tlemcen</option>
+                        <option value="Tiaret">14. Tiaret</option>
+                        <option value="Tizi Ouzou">15. Tizi Ouzou</option>
+                        <option value="Algiers">16. Algiers</option>
+                        <option value="Djelfa">17. Djelfa</option>
+                        <option value="Jijel">18. Jijel</option>
+                        <option value="Sétif">19. Sétif</option>
+                        <option value="Saïda">20. Saïda</option>
+                        <option value="Skikda">21. Skikda</option>
+                        <option value="Sidi Bel Abbès">22. Sidi Bel Abbès</option>
+                        <option value="Annaba">23. Annaba</option>
+                        <option value="Guelma">24. Guelma</option>
+                        <option value="Constantine">25. Constantine</option>
+                        <option value="Médéa">26. Médéa</option>
+                        <option value="Mostaganem">27. Mostaganem</option>
+                        <option value="M'Sila">28. M'Sila</option>
+                        <option value="Mascara">29. Mascara</option>
+                        <option value="Ouargla">30. Ouargla</option>
+                        <option value="Oran">31. Oran</option>
+                        <option value="El Bayadh">32. El Bayadh</option>
+                        <option value="Illizi">33. Illizi</option>
+                        <option value="Bordj Bou Arréridj">34. Bordj Bou Arréridj</option>
+                        <option value="Boumerdès">35. Boumerdès</option>
+                        <option value="El Tarf">36. El Tarf</option>
+                        <option value="Tindouf">37. Tindouf</option>
+                        <option value="Tissemsilt">38. Tissemsilt</option>
+                        <option value="El Oued">39. El Oued</option>
+                        <option value="Khenchela">40. Khenchela</option>
+                        <option value="Souk Ahras">41. Souk Ahras</option>
+                        <option value="Tipaza">42. Tipaza</option>
+                        <option value="Mila">43. Mila</option>
+                        <option value="Aïn Defla">44. Aïn Defla</option>
+                        <option value="Naâma">45. Naâma</option>
+                        <option value="Aïn Témouchent">46. Aïn Témouchent</option>
+                        <option value="Ghardaïa">47. Ghardaïa</option>
+                        <option value="Relizane">48. Relizane</option>
+                        <option value="El M'ghair">49. El M'ghair</option>
+                        <option value="El Menia">50. El Menia</option>
+                        <option value="Ouled Djellal">51. Ouled Djellal</option>
+                        <option value="Bordj Baji Mokhtar">52. Bordj Baji Mokhtar</option>
+                        <option value="Béni Abbès">53. Béni Abbès</option>
+                        <option value="Timimoun">54. Timimoun</option>
+                        <option value="Touggourt">55. Touggourt</option>
+                        <option value="Djanet">56. Djanet</option>
+                        <option value="In Salah">57. In Salah</option>
+                        <option value="In Guezzam">58. In Guezzam</option>
+                    </select>
+                </div>
+                <div class="form-group" id="address-form-group">
+                    <label for="buyer-address">Street Address &amp; City</label>
+                    <textarea id="buyer-address" rows="2" placeholder="e.g., 123 Main St, City Name" required></textarea>
+                </div>
+                <div class="form-group" id="base-shipping-fee-group">
+                    <label for="base-shipping-fee">Base Shipping Fee ($)</label>
+                    <input type="number" id="base-shipping-fee" value="15.00" min="0" step="0.01" required>
+                </div>
+                <div class="form-group" id="distance-form-group">
+                    <label for="buyer-distance">Distance (km)</label>
+                    <input type="number" id="buyer-distance" placeholder="Enter distance in kilometers" min="0" step="0.1" required>
+                </div>
+                <div class="form-group" id="per-km-rate-group">
+                    <label for="per-km-rate">Price per km ($)</label>
+                    <input type="number" id="per-km-rate" value="2.00" min="0" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Delivery Option</label>
+                    <div class="delivery-options">
+                        <input type="radio" id="home-delivery" name="delivery-option" value="home" checked>
+                        <label for="home-delivery">Home Delivery</label>
+                        <input type="radio" id="office-pickup" name="delivery-option" value="office">
+                        <label for="office-pickup">Pickup from Delivery Office</label>
+                    </div>
+                </div>
+            </div>
+            <table class="invoice-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Category</th>
+                        <th>Unit Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="invoice-items-container">
+                    <!-- Invoice items will be dynamically inserted here -->
+                </tbody>
+                <tfoot>
+                    <tr class="add-item-row">
+                        <td colspan="4">
+                            <select id="product-select" class="product-select">
+                                <option value="">-- Add a product to the cart --</option>
+                            </select>
+                        </td>
+                        <td colspan="2">
+                            <button id="btn-add-invoice-item" class="btn-add-invoice-item">Add Item</button>
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+            <div class="invoice-summary">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="invoice-subtotal-price">$0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping:</span>
+                    <span id="invoice-shipping-cost">$0.00</span>
+                </div>
+                <div class="summary-row total-row">
+                    <strong>Total:</strong>
+                    <strong id="invoice-total-price">$0.00</strong>
+                </div>
+            </div>
+            <div class="invoice-actions">
+                <button id="print-invoice-btn" class="btn-print">Print Invoice</button>
+                <button id="clear-cart-btn" class="btn-clear">Clear Order</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- intl-tel-input JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/js/intlTelInput.min.js"></script>
+    <script src="language.js"></script>
+    <script src="user-activity-tracker.js"></script>
+    <script src="user-auth.js"></script>
+    <script src="admin-invoice.js"></script>
+    <script src="theme.js"></script>
+</body>
+</html>

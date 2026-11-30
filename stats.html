@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- IMPORTANT: This script must run first to protect the page -->
+    <script src="auth.js"></script>
+    <title>Sales Statistics</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Chart.js library for graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Admin Dashboard</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#product-categories" data-lang-key="nav_products">Products</a></li>
+                <li><a href="login.html" data-lang-key="nav_login">Login</a></li>
+                <li><a href="admin-invoice.html">Create Order</a></li>
+                <li><a href="invoice.html">View Customer Cart</a></li>
+                <li><a href="orders.html">View Orders</a></li>
+                <li><a href="stats.html" data-lang-key="stats_title">Statistics</a></li>
+                <li><a href="admin.html" data-lang-key="nav_admin">Admin Dashboard</a></li>
+                <li><a href="about.html" data-lang-key="nav_about">About Us</a></li>
+                <li><a href="contact.html" data-lang-key="nav_contact">Contact</a></li>
+                <li>
+                    <div class="language-control">
+                        <select class="language-select">
+                            <option value="en">English</option>
+                            <option value="fr">Français</option>
+                            <option value="ar">العربية</option>
+                        </select>
+                    </div>
+                </li>
+                <li>
+                    <div class="theme-switcher">
+                        <input type="checkbox" id="theme-toggle">
+                        <label for="theme-toggle">
+                            <i class="fas fa-moon"></i><i class="fas fa-sun"></i><span class="ball"></span>
+                        </label>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="stats-section">
+            <h2 data-lang-key="overall_performance">Overall Performance</h2>
+            <div class="stats-summary-container">
+                <div class="summary-card">
+                    <h3 data-lang-key="total_revenue">Total Revenue</h3>
+                    <p id="total-revenue-value">$0.00</p>
+                </div>
+                <div class="summary-card">
+                    <h3>Total Orders</h3>
+                    <p id="total-orders-value">0</p>
+                </div>
+                <div class="summary-card">
+                    <h3 data-lang-key="products_sold">Products Sold</h3>
+                    <p id="total-products-sold-value">0</p>
+                </div>
+                <div class="summary-card">
+                    <h3 data-lang-key="avg_order_value">Average Order Value</h3>
+                    <p id="avg-order-value">$0.00</p>
+                </div>
+                <div class="summary-card visitor-count-card">
+                    <h3 data-lang-key="total_visitors">Total Visitors</h3>
+                    <p id="total-visitors-value">0</p>
+                </div>
+            </div>
+        </section>
+        <section class="stats-section">
+            <h2 data-lang-key="stats_title">Sales Statistics</h2>
+            <div class="chart-container" style="position: relative; height:40vh; width:80vw; margin: 2rem auto;">
+                <canvas id="sales-over-time-chart"></canvas>
+            </div>
+        </section>
+        
+        <section class="stats-section">
+            <h2 data-lang-key="user_demographics_title">User Login Demographics</h2>
+            <div class="product-charts-container">
+                <div class="chart-wrapper">
+                    <h3 data-lang-key="religion_distribution_title">Religion Distribution (Logins)</h3>
+                    <canvas id="religion-distribution-chart"></canvas>
+                </div>
+                <div class="chart-wrapper">
+                    <h3 data-lang-key="logins_by_gender_title">Daily Logins by Gender</h3>
+                    <canvas id="logins-by-gender-chart"></canvas>
+                </div>
+                <div class="chart-wrapper">
+                    <h3 data-lang-key="age_distribution_title">Age Distribution (Logins)</h3>
+                    <canvas id="age-distribution-chart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-section">
+            <div class="section-header-actions">
+                <h2 data-lang-key="detailed_report_title">Detailed Product Sales Report</h2>
+                <button id="export-csv-btn" class="btn-action"><i class="fas fa-file-csv"></i> <span data-lang-key="export_csv">Export to CSV</span></button>
+            </div>
+            <table class="stats-table sortable" id="sales-report-table">
+                <thead>
+                    <tr>
+                        <th data-sort="id" data-lang-key="table_id">ID</th>
+                        <th data-sort="name" data-lang-key="table_name">Name</th>
+                        <th data-sort="quantity" data-lang-key="table_qty_sold">Quantity Sold</th>
+                        <th data-sort="revenue" data-lang-key="table_total_revenue">Total Revenue</th>
+                        <th data-sort="avgPrice" data-lang-key="table_avg_price">Avg. Price</th>
+                        <th data-sort="percentQty" data-lang-key="table_percent_qty">% of Total Qty</th>
+                        <th data-sort="percentRev" data-lang-key="table_percent_rev">% of Total Rev</th>
+                    </tr>
+                </thead>
+                <tbody id="top-products-tbody">
+                    <!-- Top products will be dynamically inserted here -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="language.js"></script>
+    <script src="user-activity-tracker.js"></script>
+    <script src="user-auth.js"></script>
+    <script src="stats.js"></script>
+    <script src="theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login or Register</title>
+    <!-- intl-tel-input CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/css/intlTelInput.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1 data-lang-key="welcome_header">Welcome to Our Ecommerce Store</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html" data-lang-key="nav_home">Home</a></li>
+                <li><a href="index.html#product-categories" data-lang-key="nav_products">Products</a></li>
+                <li><a href="admin.html" data-lang-key="nav_admin">Admin</a></li>
+                <li><a href="login.html" data-lang-key="nav_login">Login</a></li>
+                <li><a href="about.html" data-lang-key="nav_about">About Us</a></li>
+                <li><a href="contact.html" data-lang-key="nav_contact">Contact</a></li>
+                <li>
+                    <div class="language-control">
+                        <select class="language-select">
+                            <option value="en">English</option>
+                            <option value="fr">Français</option>
+                            <option value="ar">العربية</option>
+                        </select>
+                    </div>
+                </li>
+                <li>
+                    <div class="theme-switcher">
+                        <input type="checkbox" id="theme-toggle">
+                        <label for="theme-toggle">
+                            <i class="fas fa-moon"></i><i class="fas fa-sun"></i><span class="ball"></span>
+                        </label>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="login-page-container">
+            <!-- Registration Section -->
+            <section class="admin-section">
+                <h2 data-lang-key="create_account">Create an Account</h2>
+                <form id="register-form" class="add-product-form">
+                    <div class="form-group">
+                        <label for="register-name" data-lang-key="first_name">First Name</label>
+                        <input type="text" id="register-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-surname" data-lang-key="last_name">Surname</label>
+                        <input type="text" id="register-surname" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-phone" data-lang-key="phone_number">Phone Number</label>
+                        <input type="tel" id="register-phone" placeholder="e.g., 0555123456" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email" data-lang-key="email_address">Email Address</label>
+                        <input type="email" id="register-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-lang-key="gender">Gender</label>
+                        <div class="gender-options">
+                            <label><input type="radio" name="gender" value="male" checked> <span data-lang-key="male">Male</span></label>
+                            <label><input type="radio" name="gender" value="female"> <span data-lang-key="female">Female</span></label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-religion">Religion</label>
+                        <div class="gender-options">
+                            <select id="register-religion" name="religion" class="form-group input" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 5px; font-size: 1rem; font-family: var(--font-family);">
+                                <option value="islam">Islam</option>
+                                <option value="christianity">Christianity</option>
+                                <option value="judaism">Judaism</option>
+                                <option value="other">Other</option>
+                                <option value="prefer_not_to_say">Prefer not to say</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-age" data-lang-key="age">Age</label>
+                        <input type="number" id="register-age" min="13" max="120" required>
+                    </div>
+                    <button type="submit" class="btn-submit" data-lang-key="register_btn">Register</button>
+                </form>
+            </section>
+
+            <!-- Login Section -->
+            <section class="admin-section">
+                <h2 data-lang-key="nav_login">Login</h2>
+                <form id="login-form" class="add-product-form">
+                    <div class="form-group">
+                        <label for="login-phone" data-lang-key="phone_number">Phone Number</label>
+                        <input type="tel" id="login-phone" placeholder="Enter your registered phone number" required>
+                    </div>
+                    <button type="submit" class="btn-submit" data-lang-key="send_code">Send Code</button>
+                </form>
+
+                <form id="verify-form" class="add-product-form hidden">
+                    <p id="verify-message"></p>
+                    <div class="form-group">
+                        <label for="verify-code" data-lang-key="verification_code">Verification Code</label>
+                        <input type="text" id="verify-code" placeholder="Enter the 4-digit code" required>
+                    </div>
+                    <button type="submit" class="btn-submit" data-lang-key="nav_login">Login</button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <!-- intl-tel-input JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/js/intlTelInput.min.js"></script>
+    <script src="language.js"></script>
+    <script src="user-activity-tracker.js"></script>
+    <script src="login.js"></script>
+    <script src="user-auth.js"></script>
+    <script src="theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- IMPORTANT: This script must run first to protect the page -->
+    <script src="auth.js"></script>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Admin Dashboard</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#product-categories">Products</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="admin-invoice.html">Create Order</a></li> 
+                <li><a href="invoice.html">View Customer Cart</a></li>
+                <li><a href="orders.html">View Orders</a></li>
+                <li><a href="stats.html">Statistics</a></li>
+                <li><a href="branding.html">Branding</a></li>
+                <li><a href="admin.html">Admin Dashboard</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li>
+                    <div class="theme-switcher">
+                        <input type="checkbox" id="theme-toggle">
+                        <label for="theme-toggle">
+                            <i class="fas fa-moon"></i><i class="fas fa-sun"></i><span class="ball"></span>
+                        </label>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div style="text-align: right; margin-bottom: 1rem;">
+            <button id="logout-btn" class="btn-delete">Logout</button>
+        </div>
+
+        <!-- Add New Product Section -->
+        <section class="admin-section">
+            <h2>Add a New Product</h2>
+            <form id="add-product-form" class="add-product-form">
+                <div class="form-group">
+                    <label for="product-name">Product Name</label>
+                    <input type="text" id="product-name" name="product-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-price">Product Price</label>
+                    <input type="number" id="product-price" name="product-price" min="0" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-category">Product Category</label>
+                    <select id="product-category" name="product-category" required>
+                        <option value="">--Please choose a category--</option>
+                        <option value="mobiles">Mobiles</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="appliances">Home Appliances</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="product-image">Product Image</label>
+                    <input type="file" id="product-image" name="product-image" accept="image/*" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-initial-stock">Initial Stock (optional)</label>
+                    <input type="number" id="product-initial-stock" name="product-initial-stock" min="0" step="1">
+                </div>
+                <button type="submit" class="btn-submit">Add Product</button>
+            </form>
+        </section>
+
+        <section class="stats-section">
+            <div class="section-header-actions">
+                <h2>Inventory Management</h2>
+            </div>
+            <p class="inventory-help">Receive stock to initialize or increase inventory. Units sold are linked to customer orders. Products marked “Not set” have no stock count configured yet.</p>
+            <div class="inventory-summary" id="inventory-summary" aria-live="polite"></div>
+            <div class="table-responsive">
+                <table class="stats-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Product</th>
+                            <th>On Hand</th>
+                            <th>Units Sold</th>
+                            <th>Stock Status</th>
+                            <th>Receive Stock</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventory-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Manage Products Section -->
+        <section class="stats-section">
+            <h2>Manage Products</h2>
+            <div class="form-group" style="margin-bottom: 1rem; max-width: 400px;">
+                <label for="search-products-input">Search Products</label>
+                <input type="text" id="search-products-input" placeholder="Search by name, ID, or category...">
+            </div>
+            <table class="stats-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="manage-products-tbody">
+                    <!-- Products will be dynamically inserted here -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="language.js"></script>
+    <script src="user-activity-tracker.js"></script>
+    <script src="user-auth.js"></script>
+    <script src="inventory.js"></script>
+    <script src="admin.js"></script>
+    <script src="theme.js"></script>
+</body>
+</html>

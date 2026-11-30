@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- IMPORTANT: This script must run first to protect the page -->
+    <script src="auth.js"></script>
+    <title>Branding & Tools - Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Admin Dashboard</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#product-categories">Products</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="admin-invoice.html">Create Order</a></li>
+                <li><a href="invoice.html">View Customer Cart</a></li>
+                <li><a href="orders.html">View Orders</a></li>
+                <li><a href="stats.html">Statistics</a></li>
+                <li><a href="admin.html">Admin Dashboard</a></li>
+                <li><a href="branding.html">Branding</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li>
+                    <div class="theme-switcher">
+                        <input type="checkbox" id="theme-toggle">
+                        <label for="theme-toggle">
+                            <i class="fas fa-moon"></i><i class="fas fa-sun"></i><span class="ball"></span>
+                        </label>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Company Design Gallery Section -->
+        <section class="admin-section">
+            <h2>Company Design Gallery</h2>
+            <form id="upload-design-form" class="add-product-form">
+                <div class="form-group">
+                    <label for="design-image">Upload New Design Image</label>
+                    <input type="file" id="design-image" name="design-image" accept="image/*" required>
+                </div>
+                <button type="submit" class="btn-submit">Upload Image</button>
+            </form>
+            <div id="design-gallery-container" class="design-gallery-container">
+                <!-- Uploaded images will be displayed here -->
+            </div>
+        </section>
+
+        <!-- Buyer Card Generator Section -->
+        <section class="admin-section printable-area">
+            <h2>Buyer Card Generator</h2>
+            <div class="buyer-card-generator-container">
+                <div class="buyer-card-form">
+                    <h3>Enter Buyer Details</h3>
+                    <div class="form-group">
+                        <label for="card-buyer-name">First Name</label>
+                        <input type="text" id="card-buyer-name" placeholder="Enter first name">
+                    </div>
+                    <div class="form-group">
+                        <label for="card-buyer-surname">Surname</label>
+                        <input type="text" id="card-buyer-surname" placeholder="Enter surname">
+                    </div>
+                    <div class="form-group">
+                        <label for="card-buyer-number">Order/ID Number</label>
+                        <input type="text" id="card-buyer-number" placeholder="Enter a unique number">
+                    </div>
+                    <div class="form-group">
+                        <label for="card-buyer-phone">Phone Number</label>
+                        <input type="tel" id="card-buyer-phone" placeholder="Enter phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="card-buyer-state">Delivery State</label>
+                        <select id="card-buyer-state" name="buyer-state">
+                            <option value="">-- Select a State --</option>
+                            <option value="Adrar">1. Adrar</option>
+                            <option value="Chlef">2. Chlef</option>
+                            <option value="Laghouat">3. Laghouat</option>
+                            <option value="Oum El Bouaghi">4. Oum El Bouaghi</option>
+                            <option value="Batna">5. Batna</option>
+                            <option value="Béjaïa">6. Béjaïa</option>
+                            <option value="Biskra">7. Biskra</option>
+                            <option value="Béchar">8. Béchar</option>
+                            <option value="Blida">9. Blida</option>
+                            <option value="Bouira">10. Bouira</option>
+                            <option value="Tamanrasset">11. Tamanrasset</option>
+                            <option value="Tébessa">12. Tébessa</option>
+                            <option value="Tlemcen">13. Tlemcen</option>
+                            <option value="Tiaret">14. Tiaret</option>
+                            <option value="Tizi Ouzou">15. Tizi Ouzou</option>
+                            <option value="Algiers">16. Algiers</option>
+                            <option value="Djelfa">17. Djelfa</option>
+                            <option value="Jijel">18. Jijel</option>
+                            <option value="Sétif">19. Sétif</option>
+                            <option value="Saïda">20. Saïda</option>
+                            <option value="Skikda">21. Skikda</option>
+                            <option value="Sidi Bel Abbès">22. Sidi Bel Abbès</option>
+                            <option value="Annaba">23. Annaba</option>
+                            <option value="Guelma">24. Guelma</option>
+                            <option value="Constantine">25. Constantine</option>
+                            <option value="Médéa">26. Médéa</option>
+                            <option value="Mostaganem">27. Mostaganem</option>
+                            <option value="M'Sila">28. M'Sila</option>
+                            <option value="Mascara">29. Mascara</option>
+                            <option value="Ouargla">30. Ouargla</option>
+                            <option value="Oran">31. Oran</option>
+                            <option value="El Bayadh">32. El Bayadh</option>
+                            <option value="Illizi">33. Illizi</option>
+                            <option value="Bordj Bou Arréridj">34. Bordj Bou Arréridj</option>
+                            <option value="Boumerdès">35. Boumerdès</option>
+                            <option value="El Tarf">36. El Tarf</option>
+                            <option value="Tindouf">37. Tindouf</option>
+                            <option value="Tissemsilt">38. Tissemsilt</option>
+                            <option value="El Oued">39. El Oued</option>
+                            <option value="Khenchela">40. Khenchela</option>
+                            <option value="Souk Ahras">41. Souk Ahras</option>
+                            <option value="Tipaza">42. Tipaza</option>
+                            <option value="Mila">43. Mila</option>
+                            <option value="Aïn Defla">44. Aïn Defla</option>
+                            <option value="Naâma">45. Naâma</option>
+                            <option value="Aïn Témouchent">46. Aïn Témouchent</option>
+                            <option value="Ghardaïa">47. Ghardaïa</option>
+                            <option value="Relizane">48. Relizane</option>
+                            <option value="El M'ghair">49. El M'ghair</option>
+                            <option value="El Menia">50. El Menia</option>
+                            <option value="Ouled Djellal">51. Ouled Djellal</option>
+                            <option value="Bordj Baji Mokhtar">52. Bordj Baji Mokhtar</option>
+                            <option value="Béni Abbès">53. Béni Abbès</option>
+                            <option value="Timimoun">54. Timimoun</option>
+                            <option value="Touggourt">55. Touggourt</option>
+                            <option value="Djanet">56. Djanet</option>
+                            <option value="In Salah">57. In Salah</option>
+                            <option value="In Guezzam">58. In Guezzam</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="buyer-card-preview">
+                    <h3>Card Preview</h3>
+                    <div id="buyer-card-wrapper" class="buyer-card-wrapper">
+                        <div class="buyer-card">
+                            <img id="preview-logo" class="buyer-card-logo" src="" alt="Company Logo" style="display: none;">
+                            <h3><span id="preview-name">First Name</span> <span id="preview-surname">Surname</span></h3>
+                            <p><strong>ID:</strong> <span id="preview-number">N/A</span></p>
+                            <p><strong>Phone:</strong> <span id="preview-phone">N/A</span></p>
+                            <p><strong>State:</strong> <span id="preview-state">N/A</span></p>
+                        </div>
+                    </div>
+                    <button id="print-card-btn" class="btn-print">Print Card</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="branding.js"></script>
+    <script src="theme.js"></script>
+</body>
+</html>
